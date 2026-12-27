@@ -1,5 +1,7 @@
 # ngx-draftsave
 
+[![npm](https://img.shields.io/npm/v/ngx-draftsave)](https://www.npmjs.com/package/ngx-draftsave)
+
 Autosave drafts for Angular reactive forms. One attribute, and a refresh no longer wipes the form.
 
 ## Install
