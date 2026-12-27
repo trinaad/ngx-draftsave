@@ -1,59 +1,38 @@
-# DraftsaveWorkspace
+# ngx-draftsave
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.6.
+Autosave drafts for Angular reactive forms. One attribute, and a refresh no longer wipes the form.
 
-## Development server
-
-To start a local development server, run:
+## Install
 
 ```bash
-ng serve
+npm install ngx-draftsave
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Use
 
-## Code scaffolding
+Add `DraftSaveDirective` to your component's `imports`, then:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```html
+<form [formGroup]="form" draftSave="signup" (ngSubmit)="submit()"></form>
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The key (`signup`) must be unique for each form.
 
-```bash
-ng generate --help
-```
+## Options
 
-## Building
+| Input                | Default   | What it does                      |
+| -------------------- | --------- | --------------------------------- |
+| `draftExclude`       | `[]`      | Field names to skip               |
+| `draftDebounce`      | `500`     | Delay before saving, in ms        |
+| `draftExpiryDays`    | `7`       | Days before a draft expires       |
+| `draftStorage`       | `'local'` | `'local'` or `'session'`          |
+| `draftClearOnSubmit` | `true`    | Clear the draft on a valid submit |
 
-To build the project run:
+Use `#draft="draftSave"` to call `draft.clear()` or read `draft.restored()`.
 
-```bash
-ng build
-```
+## Good to know
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Fields with names like password, token, OTP or CVV are not saved. Use `draftExclude` for any other sensitive field.
+- Drafts are stored unencrypted in the browser.
+- If your API call can fail, set `[draftClearOnSubmit]="false"` and call `draft.clear()` on success.
+- Added `FormArray` rows are not recreated on restore.
