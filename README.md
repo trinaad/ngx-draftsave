@@ -2,6 +2,8 @@
 
 [![npm](https://img.shields.io/npm/v/ngx-draftsave)](https://www.npmjs.com/package/ngx-draftsave)
 
+**[Live demo](https://trinaad.github.io/ngx-draftsave/)**
+
 Autosave drafts for Angular forms, both reactive forms and Signal Forms, so a refresh no longer wipes the form.
 
 ## Install
