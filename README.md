@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/ngx-draftsave)](https://www.npmjs.com/package/ngx-draftsave)
 
-Autosave drafts for Angular reactive forms. One attribute, and a refresh no longer wipes the form.
+Autosave drafts for Angular forms, both reactive forms and Signal Forms, so a refresh no longer wipes the form.
 
 ## Install
 
@@ -10,17 +10,13 @@ Autosave drafts for Angular reactive forms. One attribute, and a refresh no long
 npm install ngx-draftsave
 ```
 
-## Use
+## Reactive forms
 
 Add `DraftSaveDirective` to your component's `imports`, then:
 
 ```html
 <form [formGroup]="form" draftSave="signup" (ngSubmit)="submit()"></form>
 ```
-
-The key (`signup`) must be unique for each form.
-
-## Options
 
 | Input                | Default   | What it does                      |
 | -------------------- | --------- | --------------------------------- |
@@ -32,9 +28,36 @@ The key (`signup`) must be unique for each form.
 
 Use `#draft="draftSave"` to call `draft.clear()` or read `draft.restored()`.
 
+## Signal Forms
+
+```ts
+import { signal } from '@angular/core';
+import { form } from '@angular/forms/signals';
+import { draftSignal } from 'ngx-draftsave';
+
+// inside your component class
+model = signal({ name: '' });
+signupForm = form(this.model);
+draft = draftSignal(this.model, 'signup');
+```
+
+Call `this.draft.clear()` after a successful submit. `this.draft.restored()` tells you if a draft was restored.
+
+| Option       | Default   | What it does                |
+| ------------ | --------- | --------------------------- |
+| `exclude`    | `[]`      | Field names to skip         |
+| `debounce`   | `500`     | Delay before saving, in ms  |
+| `expiryDays` | `7`       | Days before a draft expires |
+| `storage`    | `'local'` | `'local'` or `'session'`    |
+
+## Supported versions
+
+Angular 16 to 22. Signal Forms need Angular 21 or newer.
+
 ## Good to know
 
-- Fields with names like password, token, OTP or CVV are not saved. Use `draftExclude` for any other sensitive field.
+- The key (`signup`) must be unique for each form.
+- Fields with names like password, token, OTP or CVV are not saved. Exclude any other sensitive field yourself.
 - Drafts are stored unencrypted in the browser.
-- If your API call can fail, set `[draftClearOnSubmit]="false"` and call `draft.clear()` on success.
+- For reactive forms, if your API call can fail, set `[draftClearOnSubmit]="false"` and call `draft.clear()` on success.
 - Added `FormArray` rows are not recreated on restore.
