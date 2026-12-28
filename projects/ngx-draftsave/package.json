@@ -1,6 +1,6 @@
 {
   "name": "ngx-draftsave",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Autosave drafts for Angular reactive forms",
   "keywords": [
     "angular",
@@ -16,10 +16,10 @@
     "url": "git+https://github.com/trinaad/ngx-draftsave.git"
   },
   "peerDependencies": {
-    "@angular/common": "^22.0.0",
-    "@angular/core": "^22.0.0",
-    "@angular/forms": "^22.0.0",
-    "rxjs": "^7.8.0"
+    "@angular/common": ">=16.0.0 <23.0.0",
+    "@angular/core": ">=16.0.0 <23.0.0",
+    "@angular/forms": ">=16.0.0 <23.0.0",
+    "rxjs": "^7.4.0"
   },
   "sideEffects": false,
   "exports": {
