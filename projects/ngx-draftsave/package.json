@@ -1,14 +1,17 @@
 {
   "name": "ngx-draftsave",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Autosave drafts for Angular reactive forms and Signal Forms",
   "keywords": [
     "angular",
     "forms",
+    "reactive-forms",
     "signal-forms",
     "autosave",
     "draft",
-    "localstorage"
+    "form-draft",
+    "localstorage",
+    "persist"
   ],
   "author": "trinaad",
   "license": "MIT",
