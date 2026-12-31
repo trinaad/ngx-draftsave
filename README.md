@@ -4,7 +4,11 @@
 
 **[Live demo](https://trinaad.github.io/ngx-draftsave/)**
 
-Autosave drafts for Angular forms, both reactive forms and Signal Forms, so a refresh no longer wipes the form.
+Autosave for Angular forms: **one attribute** for reactive forms, one line for Signal Forms. A page refresh no longer wipes what the user typed.
+
+- Works with Angular 16 to 22 (Signal Forms need 21+)
+- Skips password, OTP, token and CVV fields by name
+- Drafts expire after 7 days by default
 
 ## Install
 
